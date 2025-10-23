@@ -1,0 +1,166 @@
+body {
+font-family: "Segoe UI", Arial, sans-serif;
+background-color: #f7f9fc;
+margin: 0;
+padding: 0;
+}
+
+.container {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+padding: 20px 40px;
+gap: 20px;
+}
+
+.form-section {
+flex: 1;
+min-width: 400px;
+background: #fff;
+border-radius: 12px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+padding: 25px 30px;
+}
+
+.logo {
+width: 40px;
+vertical-align: middle;
+margin-right: 10px;
+}
+
+h2 {
+color: #0a3d62;
+font-weight: 600;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.form-grid {
+/* 3 label+control pairs per row (label cell + input cell) */
+display: grid;
+grid-template-columns: 140px 1fr 140px 1fr 140px 1fr;
+gap: 14px 20px;
+margin-top: 15px;
+align-items: center;
+}
+
+/* labels sit in the left cell and align to the right next to input */
+.form-grid label {
+justify-self: end;
+padding-right: 8px;
+margin: 0;
+font-weight: 500;
+color: #333;
+}
+
+/* controls expand to fill their cell */
+.form-grid input,
+.form-grid select {
+width: 100%;
+box-sizing: border-box;
+padding: 6px 10px;
+border: 1px solid #ccc;
+border-radius: 6px;
+font-size: 14px;
+}
+
+/* full-width rows (Insurance ID, Membership Plan) */
+.full-width {
+grid-column: 1 / -1;
+}
+
+/* stacked label used for full-width rows (appears above input) */
+.stacked-label {
+display: block;
+justify-self: start;
+margin-bottom: 6px;
+font-weight: 600;
+}
+
+/* full-width control (input/select) used after a stacked label */
+.full-control {
+grid-column: 1 / -1;
+}
+
+/* ensure button row sits under the whole grid when inside .form-grid */
+.form-grid .button-group {
+grid-column: 1 / -1;
+margin-top: 24px;
+display: flex;
+gap: 18px;
+justify-content: center;
+}
+
+button {
+background-color: #0a3d62;
+color: white;
+border: none;
+padding: 8px 16px;
+border-radius: 6px;
+cursor: pointer;
+font-weight: 500;
+transition: background 0.3s;
+}
+
+button:hover {
+background-color: #145a86;
+}
+
+.table-section {
+flex: 1;
+min-width: 500px;
+background: #fff;
+border-radius: 12px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+padding: 20px 25px;
+}
+
+h3 {
+color: #0a3d62;
+margin-bottom: 10px;
+}
+
+.search-box {
+width: 100%;
+padding: 6px 10px;
+border-radius: 6px;
+border: 1px solid #ccc;
+margin-bottom: 10px;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 14px;
+}
+
+th {
+background-color: #0a3d62;
+color: white;
+padding: 8px;
+}
+
+td {
+border: 1px solid #ddd;
+padding: 8px;
+text-align: center;
+}
+
+tr:nth-child(even) {
+background-color: #f2f2f2;
+}
+
+@media (max-width: 768px) {
+.container {
+flex-direction: column;
+}
+
+.form-grid {
+grid-template-columns: 1fr;
+}
+
+label {
+margin-top: 8px;
+}
+}
